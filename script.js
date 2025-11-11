@@ -93,11 +93,11 @@ async function fetchDataSequentially(userId) {
 
       const comments = [];
       for (const post of posts) {
-        const comments = await fetchPostComments(post.postId);
-        console.log(`Comments retrieved for post ${post.postId}:`, comments);
-        comments.push({ postId: post.postId, comments });
+        const postComments = await fetchPostComments(post.postId);
+        console.log(`Comments retrieved for post ${post.postId}:`, postComments);
+        comments.push({ postId: post.postId, comments: postComments });
       }
-
+      
       const endTime = Date.now();
       console.log(`Sequential fetch took ${endTime - startTime}ms`);
 
